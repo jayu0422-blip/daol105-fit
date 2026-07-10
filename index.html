@@ -1,0 +1,356 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>우리 아이, 학원일까 과외일까? | 미사강변고 학부모 무료 진단</title>
+<meta name="description" content="미사강변고 학부모용 무료 진단. 8문항 2분, 이름·연락처 입력 없이 우리 아이에게 맞는 학습 형태(대형학원·관리형학원·과외)를 확인하세요." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --blue:#3182F6; --blue-strong:#0064FF; --blue-soft:#E8F1FF; --blue-soft2:#F3F8FF;
+    --ink:#191F28; --gray:#4E5968; --gray2:#8B95A1; --line:#E5E8EB;
+    --soft:#F2F4F6; --soft2:#F9FAFB; --danger:#F04452; --ok:#12B886;
+    --shadow:0 6px 24px -8px rgba(20,30,50,.14); --shadow-lg:0 16px 40px -12px rgba(20,30,50,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Pretendard",-apple-system,sans-serif;color:var(--ink);background:var(--soft2);-webkit-font-smoothing:antialiased;line-height:1.55;letter-spacing:-.01em}
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px}
+  b{font-weight:700}
+  .hidden{display:none!important}
+
+  /* 공통 */
+  h1{font-size:clamp(26px,6.4vw,38px);font-weight:800;line-height:1.3;letter-spacing:-.03em}
+  h2{font-size:clamp(21px,4.6vw,27px);font-weight:800;line-height:1.35;letter-spacing:-.03em}
+  .lead{font-size:clamp(15.5px,2.4vw,17.5px);color:var(--gray);line-height:1.7;font-weight:500}
+  .blue{color:var(--blue)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:700;border-radius:14px;padding:16px 28px;cursor:pointer;text-decoration:none;border:none;transition:transform .12s,background .15s;font-family:inherit}
+  .btn:active{transform:scale(.98)}
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 8px 20px -8px rgba(49,130,246,.6)}
+  .btn-blue:hover{background:var(--blue-strong)}
+  .btn-ghost{background:#fff;color:var(--gray);border:1px solid var(--line)}
+
+  /* 인트로 */
+  .intro{padding:56px 0 70px;text-align:center}
+  .made-by{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--gray);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;margin-bottom:22px}
+  .made-by .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  .intro h1{margin-bottom:16px}
+  .intro .lead{max-width:480px;margin:0 auto 26px}
+  .trustrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin:0 auto 30px}
+  @media(max-width:560px){.trustrow{grid-template-columns:1fr;max-width:320px}}
+  .trust{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 10px;font-size:13px;font-weight:700;color:var(--gray);line-height:1.5}
+  .trust .ic{font-size:20px;display:block;margin-bottom:6px}
+  .trust b{color:var(--ink)}
+  .intro-note{font-size:12.5px;color:var(--gray2);margin-top:16px;line-height:1.7}
+
+  /* 문항 */
+  .quiz{padding:40px 0 80px}
+  .qbox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 26px;box-shadow:var(--shadow)}
+  .prog{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:22px}
+  .prog i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .3s ease}
+  .qnum{font-size:13.5px;font-weight:800;color:var(--blue);margin-bottom:10px}
+  .qtitle{font-size:clamp(19px,3.6vw,23px);font-weight:800;line-height:1.4;margin-bottom:22px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--soft2);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:border .12s,background .12s;font-family:inherit;line-height:1.5}
+  .opt:hover{border-color:var(--blue);background:var(--blue-soft2)}
+  .opt .no{flex:none;width:26px;height:26px;border-radius:8px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--gray2)}
+  .opt:hover .no{border-color:var(--blue);color:var(--blue)}
+  .qback{margin-top:18px;font-size:14px;color:var(--gray2);background:none;border:none;cursor:pointer;font-family:inherit;font-weight:600}
+  .qback:hover{color:var(--gray)}
+
+  /* 결과 */
+  .result{padding:40px 0 60px}
+  .rcard{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg)}
+  .rhead{background:linear-gradient(135deg,var(--blue),var(--blue-strong));color:#fff;padding:34px 28px;text-align:center}
+  .rhead .rk{font-size:14px;font-weight:700;color:#dbe9ff;margin-bottom:8px}
+  .rhead h2{color:#fff;font-size:clamp(23px,5vw,30px)}
+  .rbody{padding:28px 26px 30px}
+  .rsec{margin-bottom:26px}
+  .rsec h3{font-size:16.5px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .rsec h3 .bd{flex:none;width:4px;height:18px;border-radius:2px;background:var(--blue)}
+  .rsec p, .rsec li{font-size:15px;color:var(--gray);line-height:1.75}
+  .rwhy{display:grid;gap:8px}
+  .rwhy .w{background:var(--blue-soft2);border-radius:12px;padding:13px 16px;font-size:14.5px;color:var(--ink);font-weight:600;line-height:1.6}
+  .rcaution{background:#FFF4F0;border-radius:12px;padding:14px 16px;font-size:14.5px;color:#7a3b2e;line-height:1.7}
+  .rcaution b{color:#c0483f}
+  .cklist{display:grid;gap:9px}
+  .ck{display:flex;gap:11px;background:var(--soft2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.6}
+  .ck .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .ck small{display:block;font-weight:500;color:var(--gray);font-size:13px;margin-top:2px}
+
+  .rlinks{display:grid;gap:10px}
+  .rlink{display:flex;align-items:center;gap:13px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 17px;text-decoration:none;transition:border .12s,transform .12s}
+  .rlink:hover{border-color:var(--blue);transform:translateY(-1px)}
+  .rlink .ric{flex:none;width:40px;height:40px;border-radius:12px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;font-size:19px}
+  .rlink .rt{font-size:15px;font-weight:800;color:var(--ink);line-height:1.4}
+  .rlink .rt small{display:block;font-size:12.5px;font-weight:600;color:var(--gray2);margin-top:1px}
+  .rlink .arr{margin-left:auto;color:var(--gray2);font-weight:800}
+  .rfoot{margin-top:26px;text-align:center}
+  .rfoot .btn{width:100%;max-width:360px}
+  .rfoot .again{display:block;margin:14px auto 0;font-size:13.5px;color:var(--gray2);background:none;border:none;cursor:pointer;font-family:inherit;font-weight:600}
+
+  footer{padding:36px 0 44px;text-align:center;color:var(--gray2);font-size:12.5px;line-height:1.8;border-top:1px solid var(--line);margin-top:30px}
+  footer b{color:var(--gray)}
+</style>
+
+<!-- ══════════ 인트로 ══════════ -->
+<div id="intro" class="intro">
+  <div class="wrap">
+    <div class="made-by"><span class="dot"></span>다올105학원 × 민귀홍영어 제공 · 무료</div>
+    <h1>우리 아이, 학원일까<br /><span class="blue">과외일까?</span></h1>
+    <p class="lead">미사강변고 학부모님을 위한 <b style="color:var(--ink)">학습 형태 진단</b>입니다.<br />아이의 성향·현재 상태 8문항으로, <b style="color:var(--ink)">대형학원 · 관리형학원 · 과외</b> 중 지금 우리 아이에게 맞는 방향을 확인해 드립니다.</p>
+    <div class="trustrow">
+      <div class="trust"><span class="ic">🔒</span><b>개인정보 입력 없음</b><br />이름·연락처 없이 결과까지</div>
+      <div class="trust"><span class="ic">📱</span><b>전송되지 않음</b><br />결과는 이 화면에서만 계산</div>
+      <div class="trust"><span class="ic">⏱</span><b>8문항 · 약 2분</b><br />부모님이 대신 답해도 OK</div>
+    </div>
+    <button class="btn btn-blue" style="padding:18px 44px;font-size:18px" onclick="startQuiz()">진단 시작하기</button>
+    <p class="intro-note">※ 특정 학원 등록을 전제로 하지 않습니다. 결과에 따라 과외·대형학원이 맞다면 그대로 안내해 드립니다.</p>
+  </div>
+</div>
+
+<!-- ══════════ 문항 ══════════ -->
+<div id="quiz" class="quiz hidden">
+  <div class="wrap">
+    <div class="qbox">
+      <div class="prog"><i id="progbar" style="width:0%"></i></div>
+      <div class="qnum" id="qnum"></div>
+      <div class="qtitle" id="qtitle"></div>
+      <div class="opts" id="opts"></div>
+      <button class="qback" id="qback" onclick="goBack()">← 이전 문항으로</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 결과 ══════════ -->
+<div id="result" class="result hidden">
+  <div class="wrap">
+    <div class="rcard">
+      <div class="rhead">
+        <div class="rk">우리 아이에게 지금 맞는 방향은</div>
+        <h2 id="rtitle"></h2>
+      </div>
+      <div class="rbody">
+        <div class="rsec">
+          <h3><span class="bd"></span>왜 이 결과가 나왔나요?</h3>
+          <div class="rwhy" id="rwhy"></div>
+        </div>
+        <div class="rsec">
+          <h3><span class="bd"></span>이 방향의 주의할 점</h3>
+          <div class="rcaution" id="rcaution"></div>
+        </div>
+        <div class="rsec">
+          <h3><span class="bd"></span>어디를 고르시든, 이 4가지는 꼭 확인하세요</h3>
+          <div class="cklist">
+            <div class="ck"><span class="n">1</span><div>"우리 학교(미사강변고) <b>기출분석 자료를 실물로</b> 보여주세요"<small>말로만 '학교별 맞춤'이 아니라, 실제 분석물이 있는지 눈으로 확인</small></div></div>
+            <div class="ck"><span class="n">2</span><div>"선생님이 <b>이 학교를 몇 년이나</b> 대비해 오셨나요?"<small>학교 출제 패턴은 하루아침에 안 잡힙니다</small></div></div>
+            <div class="ck"><span class="n">3</span><div>"<b>남겨서 진행하는</b> 시스템이 있나요?"<small>수업만 하고 보내는 곳은, 스스로 몰입을 못 끌어내는 아이에겐 효과가 제한적입니다</small></div></div>
+            <div class="ck"><span class="n">4</span><div>"왜 정답이고 왜 오답인지, <b>아이 입으로 설명</b>시키나요?"<small>단순 암기 확인이 아니라 이해를 끌어내는 방식인지</small></div></div>
+          </div>
+        </div>
+        <div class="rsec" style="margin-bottom:0">
+          <h3><span class="bd"></span>미사강변고 영어, 더 자세한 자료</h3>
+          <div class="rlinks">
+            <a class="rlink" href="https://jayu0422-blip.github.io/daol105-english/#go1" target="_blank" rel="noopener"><span class="ric">📝</span><span class="rt">미사강변고 1학년 기출분석<small>등수는 '서술형 20점'에서 갈립니다</small></span><span class="arr">›</span></a>
+            <a class="rlink" href="https://jayu0422-blip.github.io/daol105-english/#report" target="_blank" rel="noopener"><span class="ric">📊</span><span class="rt">미사강변고 2학년 기출분석<small>이렇게 설계된 시험입니다 (선지 변별)</small></span><span class="arr">›</span></a>
+            <a class="rlink" href="https://jayu0422-blip.github.io/daol105-english/#track-go1" target="_blank" rel="noopener"><span class="ric">🎓</span><span class="rt">민귀홍 선생님 · 미강고1 영어 수업<small>정규 + 학교 시험 밀착 클리닉</small></span><span class="arr">›</span></a>
+            <a class="rlink" href="https://jayu0422-blip.github.io/daol105-english/#track-go2" target="_blank" rel="noopener"><span class="ric">🎓</span><span class="rt">민귀홍 선생님 · 미강고2 영어 수업<small>객관식 100% 변별 시험 정조준</small></span><span class="arr">›</span></a>
+          </div>
+        </div>
+        <div class="rfoot">
+          <a class="btn btn-blue" href="tel:031-699-8111">☎ 결과 들고 10분 무료 상담 (등록 권유 없음)</a>
+          <button class="again" onclick="location.reload()">↺ 처음부터 다시 진단하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <b>다올105학원 × 민귀홍영어</b><br />
+    경기도 하남시 미사강변대로 226번안길 35, 4층 · ☎ 031-699-8111<br />
+    본 진단은 교육 정보 제공 목적이며, 어떤 개인정보도 수집·저장·전송하지 않습니다.
+  </div>
+</footer>
+
+<script>
+'use strict';
+// ── 문항 정의 (점수: care=수업+관리 학원, big=수업 위주 대형학원, tutor=과외) ──
+const QUESTIONS = [
+  { q: '아이의 최근 영어 내신 성적대는 어디쯤인가요?',
+    opts: [
+      { t: '1등급 · 최상위권', s: { big: 1 }, f: 'top' },
+      { t: '2~3등급', s: { big: 1 } },
+      { t: '4~5등급', s: { care: 2 } },
+      { t: '6등급 이하', s: { care: 2 }, f: 'low' },
+    ]},
+  { q: '시험 4주 전, 아이의 공부 계획은?',
+    opts: [
+      { t: '스스로 계획을 세우고 지키는 편', s: { big: 2, tutor: 1 }, f: 'plan' },
+      { t: '계획은 세우는데 흐지부지되는 편', s: { care: 2 } },
+      { t: '시켜야 움직이는 편', s: { care: 3 } },
+    ]},
+  { q: '혼자 공부하다 어려운 문제를 만나면?',
+    opts: [
+      { t: '끝까지 파고들어 해결하는 편', s: { big: 2, tutor: 1 }, f: 'grit' },
+      { t: '한참 보다가 덮고 넘어가는 편', s: { care: 2 } },
+      { t: '애초에 혼자 오래 못 앉아 있음', s: { care: 3 } },
+    ]},
+  { q: '모르는 게 생겼을 때 아이는?',
+    opts: [
+      { t: '선생님께 먼저 질문하는 편 (외향)', s: { big: 1 } },
+      { t: '친한 선생님한테만 겨우 물어봄', s: { care: 1 } },
+      { t: '질문을 못 하고 그냥 넘어감 (내성적)', s: { care: 1, tutor: 1 }, f: 'shy' },
+    ]},
+  { q: '학교·학원 수업을 들으면?',
+    opts: [
+      { t: '거의 이해하는 편', s: { big: 1 } },
+      { t: '절반쯤 이해하는 편', s: { care: 1 } },
+      { t: '수업 자체가 잘 이해되지 않음', s: {}, f: 'needBase' },
+    ]},
+  { q: '학교 시험(내신) 준비는 어떻게 하고 있나요?',
+    opts: [
+      { t: '우리 학교 기출 유형까지 파악해서 준비', s: { big: 1 } },
+      { t: '그냥 시험 범위만 공부함', s: { care: 1 } },
+      { t: '뭘 어떻게 준비해야 할지 모름', s: { care: 2 }, f: 'noinfo' },
+    ]},
+  { q: "학원에서 '남아서 더 시키는' 관리, 아이에게는?",
+    opts: [
+      { t: '싫어해도 결국 그렇게 해야 효과를 봄', s: { care: 3 } },
+      { t: '혼자 하는 게 더 잘 되는 아이임', s: { big: 2, tutor: 1 } },
+      { t: '남기면 스트레스만 받고 역효과', s: { big: 1, tutor: 1 } },
+    ]},
+  { q: '지금 상태와 가장 가까운 것은?',
+    opts: [
+      { t: '학원을 다니는데 성적이 정체', s: {}, f: 'stuck' },
+      { t: '학원 없이 혼자 하는 중', s: {}, f: 'alone' },
+      { t: '과외를 받는 중', s: {}, f: 'tutoring' },
+      { t: '이제 시작하려고 알아보는 중', s: {}, f: 'fresh' },
+    ]},
+];
+
+// ── 결과 정의 ──
+const RESULTS = {
+  tutorTop: {
+    title: '과외 (최상위 심화형)',
+    why: [
+      '이미 <b>스스로 계획하고 끝까지 파는 힘</b>이 있는 최상위권입니다. 이런 아이는 단체 수업 진도를 기다리는 시간이 아깝습니다.',
+      '필요한 부분만 골라 묻고 바로 채우는 <b>1:1 방식이 시간 효율이 가장 높은</b> 케이스입니다.',
+      '커리큘럼 자극이 필요하면 검증된 대형학원 단과 병행도 좋은 선택입니다.',
+    ],
+    caution: '단, 과외는 <b>선생님 실력 편차(복불복)가 큽니다.</b> 그 학교 출제를 아는지, 심화까지 끌어줄 수 있는지 꼭 검증하세요. 내신 시즌엔 학교 기출 정보력이 있는 곳의 자료가 별도로 필요할 수 있습니다.',
+  },
+  tutorBase: {
+    title: '과외 (기초 재건형)',
+    why: [
+      '지금은 <b>수업 자체가 잘 이해되지 않는 상태</b>입니다. 이 상태에서 단체 수업에 들어가면, 못 알아듣는 시간이 쌓일 뿐입니다.',
+      '지금 필요한 건 진도가 아니라, <b>막히는 지점마다 바로 묻고 바로 설명받는 1:1</b>입니다.',
+      '기초가 회복되면 그때 학원(관리형)으로 옮겨 강도를 붙이는 게 순서입니다.',
+    ],
+    caution: '기초 재건 과외는 <b>기간을 정해두고</b> 하세요(예: 한 학기). 목표는 "혼자 수업을 따라갈 수 있는 상태"이지, 과외에 계속 의존하는 게 아닙니다.',
+  },
+  big: {
+    title: '수업 위주 대형학원형',
+    why: [
+      '<b>스스로 계획하고 소화하는 힘</b>이 있는 아이입니다. 잘 짜인 커리큘럼과 경쟁 자극만 있으면 알아서 올라갑니다.',
+      '관리(강제 몰입)가 크게 필요 없는 유형이라, 수업 질과 커리큘럼이 좋은 곳이 유리합니다.',
+    ],
+    caution: '단, 대형학원은 <b>우리 학교(미사강변고) 내신 맞춤 정보력이 약할 수 있습니다.</b> 내신 시즌에는 학교 기출을 아는 곳의 분석 자료를 따로 챙기세요. 질문을 잘 못하는 아이라면 대형 시스템에서 조용히 묻히기 쉬운 점도 확인 포인트입니다.',
+  },
+  care: {
+    title: '수업 + 관리(강도) 학원형',
+    why: [
+      '아이는 <b>혼자서는 몰입(강도)을 끝까지 끌어내기 어려운 상태</b>입니다 — 미사 지역 일반고 대다수가 여기에 해당합니다. 혼자 운동으로 한계까지 못 가는 것처럼, 공부도 옆에서 끌어줘야 하는 시기입니다.',
+      '이런 아이에게 수업만 하고 보내는 학원은 효과가 제한적입니다. <b>남겨서 문제를 풀리고, 왜 정답이고 왜 오답인지 아이 입으로 설명하게 밀어붙이는 관리</b>가 점수를 만듭니다.',
+      '여기에 <b>학교 기출분석(정보력)</b>이 붙어야 노력이 시험 점수로 연결됩니다.',
+    ],
+    caution: '"관리해 드립니다"라는 말은 어느 학원이나 합니다. <b>실제로 남겨서 진행하는지, 그 학교 기출분석 실물이 있는지</b>를 아래 체크리스트로 직접 확인하세요. (이 확인은 저희 학원에 오셔도 똑같이 하셔야 합니다.)',
+  },
+};
+
+// ── 상태 ──
+let answers = [];
+
+function startQuiz() {
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  answers = [];
+  renderQ();
+  window.scrollTo(0, 0);
+}
+
+function renderQ() {
+  const i = answers.length;
+  const q = QUESTIONS[i];
+  document.getElementById('progbar').style.width = Math.round((i / QUESTIONS.length) * 100) + '%';
+  document.getElementById('qnum').textContent = 'Q' + (i + 1) + ' / ' + QUESTIONS.length;
+  document.getElementById('qtitle').textContent = q.q;
+  const box = document.getElementById('opts');
+  box.innerHTML = '';
+  q.opts.forEach((o, oi) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.innerHTML = '<span class="no">' + (oi + 1) + '</span><span>' + o.t + '</span>';
+    btn.onclick = () => pick(oi);
+    box.appendChild(btn);
+  });
+  document.getElementById('qback').style.visibility = i === 0 ? 'hidden' : 'visible';
+}
+
+function pick(oi) {
+  answers = [...answers, oi];
+  if (answers.length >= QUESTIONS.length) { showResult(); return; }
+  renderQ();
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  if (answers.length === 0) return;
+  answers = answers.slice(0, -1);
+  renderQ();
+}
+
+function computeResult() {
+  const score = { care: 0, big: 0, tutor: 0 };
+  const flags = new Set();
+  answers.forEach((oi, qi) => {
+    const o = QUESTIONS[qi].opts[oi];
+    Object.entries(o.s || {}).forEach(([k, v]) => { score[k] += v; });
+    if (o.f) flags.add(o.f);
+  });
+  // 하드 룰
+  if (flags.has('needBase')) return { key: 'tutorBase', score, flags };
+  if (flags.has('top') && flags.has('plan') && flags.has('grit')) return { key: 'tutorTop', score, flags };
+  // 점수제 (동점 시 care > big > tutor)
+  const order = ['care', 'big', 'tutor'];
+  const winner = order.reduce((a, b) => (score[b] > score[a] ? b : a), 'care');
+  // tutor 단독 승리는 구조상 도달 불가(하드 룰이 과외 케이스 전담) — 만약을 위한 안전망
+  const key = winner === 'tutor' ? (flags.has('top') ? 'tutorTop' : 'care') : winner;
+  return { key, score, flags };
+}
+
+function showResult() {
+  const { key, flags } = computeResult();
+  const R = RESULTS[key];
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('rtitle').textContent = R.title;
+
+  const whyBox = document.getElementById('rwhy');
+  whyBox.innerHTML = '';
+  const whys = [...R.why];
+  // 상태 맞춤 한 줄
+  if (flags.has('stuck')) whys.push('지금 <b>학원을 다니는데 정체</b>라면 — 남겨서 진행하는지, 학교 기출분석이 있는지부터 점검해 보세요. 둘 다 없다면 정체의 원인일 가능성이 큽니다.');
+  if (flags.has('shy') && key === 'big') whys.push('아이가 <b>질문을 잘 못하는 성격</b>이라 대형 시스템에서는 손해 볼 수 있어요. 질문을 끌어내 주는 환경인지 꼭 확인하세요.');
+  if (flags.has('noinfo')) whys.push('시험 준비 방법 자체를 모르는 상태라 <b>학교 기출 정보력</b>이 있는 곳이 특히 중요합니다.');
+  whys.forEach(w => {
+    const d = document.createElement('div');
+    d.className = 'w';
+    d.innerHTML = w;
+    whyBox.appendChild(d);
+  });
+
+  document.getElementById('rcaution').innerHTML = R.caution;
+  window.scrollTo(0, 0);
+}
+</script>
